@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario</title>
+    <!-- Fuentes elegantes tipo editorial/romántica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA 1: LAS VELITAS -->
+    <section id="intro-screen" class="screen active">
+        <div class="intro-content">
+            <h1 id="recipient-name" class="script-title">Mi amor</h1>
+            
+            <div class="candles-container" id="candles-container">
+                <!-- Se generan 7 velas con JS -->
+            </div>
+
+            <p id="instruction-text" class="italic-prompt">Toca el corazón</p>
+
+            <button id="heart-btn" class="heart-button" aria-label="Encender vela">
+                <svg viewBox="0 0 32 29.6" class="heart-svg">
+                    <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                    c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                </svg>
+            </button>
+
+            <p id="sender-signature" class="signature">de Karen</p>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: CONTENIDO PRINCIPAL (CARTA, CARRUSEL, MÚSICA, SOBRE) -->
+    <main id="main-screen" class="screen hidden">
+        
+        <!-- Encabezado y Carrusel -->
+        <header class="hero-header">
+            <h2 id="main-heading" class="main-heading">Hoy celebramos<br>dos años juntos</h2>
+            <p id="anniversary-date" class="date-subtitle">15 DE DICIEMBRE</p>
+        </header>
+
+        <section class="carousel-section">
+            <div class="carousel-wrapper" id="carousel-wrapper">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Las imágenes se inyectan desde config.js -->
+                </div>
+                <!-- Difuminado inferior sobre las fotos -->
+                <div class="photo-fade-bottom"></div>
+            </div>
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </section>
+
+        <!-- Banderines y Nombres -->
+        <section class="couple-banner">
+            <div class="bunting">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 id="couple-names" class="couple-title">Tú & Yo</h3>
+        </section>
+
+        <!-- Reproductor Cassette + YouTube -->
+        <section class="music-section">
+            <div class="cassette-card" id="cassette-btn">
+                <div class="cassette-inner">
+                    <div class="cassette-label">
+                        <span>Nuestra canción</span>
+                    </div>
+                    <div class="cassette-reels">
+                        <div class="reel"><span></span></div>
+                        <div class="reel"><span></span></div>
+                    </div>
+                </div>
+            </div>
+            <p class="tap-hint" id="music-hint">Toca para ponerla</p>
+
+            <!-- Contenedor del video de YouTube (oculto al inicio) -->
+            <div id="youtube-container" class="youtube-wrapper hidden">
+                <div class="iframe-box">
+                    <iframe id="youtube-iframe" width="100%" height="200" 
+                        src="" 
+                        title="Nuestra canción" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="scroll-hint">Dale al play antes de abrir la carta</p>
+            </div>
+        </section>
+
+        <div class="divider-swirl">~</div>
+
+        <!-- Sobre Interactivo con Sello de Lacre -->
+        <section class="envelope-section">
+            <div class="envelope-container" id="envelope-container">
+                <div class="envelope-box" id="envelope-box">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal" id="wax-seal">
+                        <span>Ábreme</span>
+                    </div>
+                </div>
+                <p class="envelope-hint" id="envelope-hint">Hay algo dentro...</p>
+            </div>
+
+            <!-- Carta Desplegable -->
+            <article class="letter-paper hidden" id="letter-paper">
+                <div class="letter-top-icons">
+                    <span>✨</span><span>🥂</span><span>✨</span>
+                </div>
+                <div id="letter-body" class="letter-text">
+                    <!-- El texto de la carta se carga desde config.js -->
+                </div>
+                <div class="letter-toast-icon">❤️</div>
+            </article>
+        </section>
+
+        <!-- Cierre y Foto Polaroid Final -->
+        <footer class="closing-section">
+            <h3 id="closing-heading" class="closing-heading">Por muchos años<br>más juntos</h3>
+            <div class="heart-divider">♡</div>
+
+            <div class="polaroid-frame">
+                <img id="final-photo" src="assets/foto_final.jpg" alt="Nosotros">
+            </div>
+
+            <p id="closing-subtext" class="closing-subtext">Gracias por estos dos años<br>tan increíbles a tu lado</p>
+
+            <button id="replay-btn" class="replay-button">↻ Volver a verlo</button>
+        </footer>
+
+    </main>
+
+    <!-- Canvas para el confeti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
